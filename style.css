@@ -327,123 +327,6 @@ h6 {
     padding: 20px 0;
 }
 
-/* Tech Stack Section */
-.tech-stack-section {
-    padding: 100px 0;
-    background: var(--bg-color);
-}
-
-.two-column-layout {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 60px;
-}
-
-.column-left {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.column-right {
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
-}
-
-.logo-cloud {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.tech-logo {
-    background: var(--surface-color);
-    border: 1px solid var(--border-subtle);
-    padding: 10px 20px;
-    border-radius: 30px;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    transition: all 0.3s ease;
-    cursor: default;
-}
-
-.tech-logo:hover {
-    border-color: var(--primary-accent);
-    color: var(--text-primary);
-    transform: translateY(-3px);
-}
-
-/* Tools Grid Animation */
-.tools-grid-container {
-    display: flex;
-    gap: 15px;
-    height: 350px;
-    overflow: hidden;
-    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
-}
-
-.tools-column {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    overflow: hidden;
-}
-
-.tools-track {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.tools-column.slide-up .tools-track {
-    animation: slide-up 20s linear infinite;
-}
-
-.tools-column.slide-down .tools-track {
-    animation: slide-down 20s linear infinite;
-}
-
-@keyframes slide-up {
-    0% {
-        transform: translateY(0);
-    }
-
-    100% {
-        transform: translateY(-50%);
-    }
-}
-
-@keyframes slide-down {
-    0% {
-        transform: translateY(-50%);
-    }
-
-    100% {
-        transform: translateY(0);
-    }
-}
-
-.tool-square {
-    width: 70px;
-    height: 70px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.tool-square img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-}
-
 .add-on-card {
     background: rgba(255, 255, 255, 0.02);
     backdrop-filter: blur(12px);
@@ -1046,10 +929,6 @@ h6 {
         justify-content: center;
     }
 
-    .tech-stack-section .button-group {
-        justify-content: flex-start;
-    }
-
     .btn {
         width: auto;
         padding: 16px 32px;
@@ -1080,24 +959,9 @@ h6 {
         height: 220px;
     }
 
-    .two-column-layout {
-        flex-direction: column;
-        gap: 48px;
-        text-align: center;
-    }
-
-    .column-left .preheading {
-        text-align: center;
-    }
-
-    .column-right {
-        justify-content: center;
-    }
-
     /* Center align other sections when burger is active */
     .hero-content,
     .section-header,
-    .two-column-layout,
     .add-on-card,
     .footer-content {
         text-align: center;
@@ -1112,74 +976,6 @@ h6 {
         overflow: hidden;
         padding: 0 16px;
         box-sizing: border-box;
-    }
-
-    .logo-cloud {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        width: 100%;
-        margin-left: 0;
-        overflow: visible;
-        gap: 16px;
-        justify-content: flex-start;
-        /* Left align */
-        padding: 0;
-    }
-
-    .tools-column {
-        height: 300px;
-        overflow: hidden;
-        position: relative;
-        width: 70px;
-        /* Fixed width per column */
-        flex-direction: column;
-        display: flex;
-        justify-content: left;
-    }
-
-    .tools-track {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        width: 100%;
-        animation: none;
-        /* Reset base animation */
-    }
-
-    /* Restore vertical animations */
-    .tools-column.slide-up .tools-track {
-        animation: scroll-vertical-up 20s linear infinite;
-    }
-
-    .tools-column.slide-down .tools-track {
-        animation: scroll-vertical-down 20s linear infinite;
-    }
-
-    .tool-square {
-        width: 70px;
-        height: 70px;
-        flex-shrink: 0;
-    }
-
-    @keyframes scroll-vertical-up {
-        0% {
-            transform: translateY(0);
-        }
-
-        100% {
-            transform: translateY(-50%);
-        }
-    }
-
-    @keyframes scroll-vertical-down {
-        0% {
-            transform: translateY(-50%);
-        }
-
-        100% {
-            transform: translateY(0);
-        }
     }
 
     .add-on-card {
@@ -1336,22 +1132,6 @@ h6 {
         max-width: 48%;
     }
 
-    .tech-stack-section .button-group {
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        gap: 12px;
-    }
-
-    .tech-stack-section .btn {
-        width: auto;
-        flex: 1;
-        max-width: 48%;
-        padding: 12px 16px;
-        font-size: 0.85rem;
-    }
-
     .hero-content {
         max-width: 100%;
         padding: 0;
@@ -1368,18 +1148,6 @@ h6 {
 
     .card-visual {
         height: 180px;
-    }
-
-    /* Tech Stack - Toolbox */
-    .column-left {
-        text-align: center;
-        align-items: center;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .tech-stack-section .button-group {
-        justify-content: center;
     }
 
     .logos-container {
@@ -1437,16 +1205,6 @@ html {scroll-padding-top: 84px}
 .hamburger {border:0; background:none; padding:10px}
 .hero-section .container, .trusted-by {width:100%; min-width:0}
 .hero-content {overflow:visible}
-.column-left, .column-right {min-width:0}
-.column-left .button-group {flex-wrap:wrap}
-.tools-track {flex:none; padding-bottom:15px}
-.tool-square {color:black; text-align:center; font-size:11px; overflow-wrap:anywhere}
-.aws-mark {font-weight:700; font-size:16px}
-.tool-square img[alt="React"], .tool-square img[alt="GitHub"] {filter:brightness(0) invert(1)}
-.tool-square img[alt="Node.js"] {background:white; border-radius:8px; padding:3px; filter:none}
-.tool-square img[alt="Next.js"], .tool-square img[alt="TypeScript"] {filter:invert(1) grayscale(1)}
-.tool-square img[alt="HTML5"], .tool-square img[alt="CSS3"],
-.tool-square img[alt="Git"], .tool-square img[alt="Docker"] {filter:drop-shadow(0 1px 2px #1119)}
 .pricing-card .btn, .btn-add-on {flex:none}
 .btn-add-on.selected .btn-label.success {color:#121212}
 .accordion-header {font:inherit; color:var(--text-primary); background:none; width:100%; text-align:left; border:0; gap:16px}
@@ -1459,14 +1217,9 @@ dialog p {margin-top:16px}
 #plan-total {color:var(--primary-accent); font-weight:600}
 dialog form {display:flex; gap:12px; flex-wrap:wrap; margin-top:24px}
 dialog .btn {flex:none; padding:12px 20px; max-width:100%}
-.tool-list {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; list-style:none; margin-top:20px; font-size:14px}
 @media(min-width:769px) and (max-width:1120px) {
     .nav-menu {gap:clamp(14px,2vw,24px)}
     .nav-link, .nav-cta {white-space:nowrap}
-    .two-column-layout {gap:24px}
-    .tools-grid-container {width:100%;gap:8px}
-    .tools-column {flex:1}
-    .tool-square {width:100%}
     .footer-grid {gap:28px}
 }
 @media(max-width:768px) {
@@ -1474,14 +1227,6 @@ dialog .btn {flex:none; padding:12px 20px; max-width:100%}
     .nav-menu.active {visibility:visible}
     .nav-link {font-size:clamp(26px,5vh,40px)}
     .nav-logo {z-index:1001}
-    .column-left,.column-right {width:100%; align-items:center}
-    .tools-grid-container {width:min(100%,410px); gap:clamp(6px,2vw,15px); height:300px}
-    .tools-column {min-width:0; flex:1}
-    .tools-track {padding-bottom:16px}
-    .tool-square {width:100%;height:auto;aspect-ratio:1}
-    .tool-square img {width:62%;height:62%}
-    .tools-grid-container {height:min(55vw,300px)}
-    .tech-stack-section .button-group {justify-content:center}
     .button-group .btn {padding:12px;white-space:nowrap}
     .footer-content {margin-bottom:0}
     .footer-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1613,7 +1358,7 @@ dialog .btn {flex:none; padding:12px 20px; max-width:100%}
     .logos-marquee {mask-image:none}
 }
 .voices,.pricing-section {padding-block:clamp(48px,5vw,76px)}
-.voices h2,.pricing-section h2 {
+.voices h2,.pricing-section h2,.toolbox h2 {
     font:500 clamp(42px,5vw,66px)/1 var(--font-heading);
     color:white; letter-spacing:-.045em; margin:16px 0 40px;
 }
@@ -1682,4 +1427,89 @@ dialog .btn {flex:none; padding:12px 20px; max-width:100%}
     .quote-controls .portrait {min-width:0; width:100%; height:auto; aspect-ratio:1}
     .quote-panel {padding-inline:14px}
     .voices h2,.pricing-section h2 {margin-bottom:26px}
+}
+
+/* Interactive tech stack */
+.toolbox {
+    display:grid;
+    grid-template-columns: 41% 55%;
+    gap:4%;
+    align-items:center;
+    padding-block:clamp(52px,7vw,98px);
+}
+.toolbox h2 {margin-bottom:20px; text-wrap:balance}
+.toolbox p {max-width:380px; color:#bbb}
+.toolbox .actions .btn {
+    display:inline-flex; align-items:center; justify-content:center;
+    gap:12px; padding:15px 22px; white-space:nowrap; flex:none;
+}
+.stack-panel {
+    border:1px solid #303030; border-radius:32px;
+    background:radial-gradient(ellipse at 50% 62%, #412318, transparent 60%), #161616;
+    overflow:hidden; padding:24px 12px 12px;
+}
+.stack-switch {
+    display:flex; background:#0c0c0c; padding:5px; width:max-content;
+    border-radius:28px; margin:auto; max-width:100%;
+}
+.stack-switch button {
+    border:none; background:none; cursor:pointer; padding:10px clamp(8px,1.2vw,18px);
+    color:#ccc; font:500 14px var(--font-body); border-radius:24px;
+}
+.stack-switch button:hover {color:white}
+.stack-switch button[aria-pressed=true] {background:var(--primary-accent); color:#111}
+#stack-display {
+    display:grid; place-items:center; position:relative; height:clamp(310px,32vw,392px);
+    background:radial-gradient(#ffffff20 .9px, transparent 1px) center / 20px 20px;
+}
+#stack-display::before {
+    content:""; position:absolute; inset:12% 15% 11%;
+    border:1px dashed #ff986957; border-radius:50%;
+}
+#stack-display > img {width:44%; height:53%; object-fit:contain; filter:drop-shadow(0 10px 12px #0006)}
+.tool-list {list-style:none}
+.tool-list li {display:flex; align-items:center; gap:9px; font-size:14px; color:#eee}
+.tool-list img {object-fit:contain; flex:none}
+.tool-list img:is([src*="/github/"],[src*="/nextjs/"]) {filter:brightness(0) invert(1)}
+.tool-list img[src*="/aws.svg"] {filter:brightness(0) invert(1)}
+#stack-display ul {position:absolute; inset:0}
+#stack-display li {
+    position:absolute; transform:translate(-50%,-50%); top:13%; left:50%;
+    padding:10px 15px; border:1px solid #ffffff36; border-radius:30px;
+    background:#191919; box-shadow:0 6px 12px #0003;
+}
+#stack-display li:nth-child(2) {top:41%; left:83%}
+#stack-display li:nth-child(3) {top:80%; left:74%}
+#stack-display li:nth-child(4) {top:80%; left:26%}
+#stack-display li:nth-child(5) {top:41%; left:17%}
+#tools {width:min(94vw,630px)}
+#tools h3 {font-size:17px; color:var(--primary-accent); margin:22px 0 10px; font-weight:500}
+#tools ul {display:flex; gap:8px; flex-wrap:wrap}
+#tools li {padding:8px 12px; background:#232323; border-radius:24px; font-size:13px}
+#tools img {width:18px; height:18px}
+@media(prefers-reduced-motion:no-preference) {
+    #stack-display > img {animation:appear .38s ease-out,drift 9s .38s infinite alternate ease-in-out}
+    #stack-display ul {animation:appear .35s ease-out}
+}
+@media(max-width:980px) {
+    .toolbox {grid-template-columns:100%; gap:32px}
+    .stack-panel {width:100%; max-width:640px; justify-self:center}
+    .toolbox .column-left {text-align:center}
+    .toolbox p {margin:auto}
+    .toolbox .actions {justify-content:center; margin-top:22px}
+}
+@media(max-width:520px), (min-width:981px) and (max-width:1100px) {
+    .stack-panel {padding:16px 6px 6px; border-radius:24px}
+    .stack-switch button {font-size:12px; padding:10px 8px}
+    #stack-display li {font-size:12px; padding:8px; gap:5px}
+    #stack-display li img {width:17px; height:17px}
+    .toolbox .actions .btn {padding:13px 15px; gap:6px; font-size:14px}
+}
+@media(max-width:395px) {
+    .stack-switch {display:grid; grid-template-columns:1fr 1fr; width:94%; border-radius:20px}
+    #stack-display li:nth-child(2) {left:80%}
+    #stack-display li:nth-child(5) {left:20%}
+    #stack-display > img {height:37%; width:35%}
+    #stack-display li {font-size:11px; padding:7px}
+    #stack-display {height:268px}
 }

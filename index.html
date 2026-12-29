@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 
@@ -115,219 +115,24 @@
         </article>
     </section>
 
-    <!-- Tech Stack Section -->
-    <section class="tech-stack-section" id="tech-stack">
-        <div class="container two-column-layout">
-            <div class="column-left fade-in-up">
-                <span class="preheading">Toolbox.</span>
-                <h2 class="section-heading">The tools we use</h2>
-                <p class="section-description">Explore the software we use to prototype, build, and publish your site.</p>
-                <div class="button-group">
-                    <button class="btn btn-primary" id="all-tools" aria-haspopup="dialog">View All Tools</button>
-                    <a class="btn btn-secondary" href="#pricing">Get Started</a>
-                </div>
+    <section class="container toolbox" id="tech-stack" aria-labelledby="stack-title">
+        <div class="column-left">
+            <span class="kicker">Tech stack</span>
+            <h2 id="stack-title">The tools we use<span class="highlight">.</span></h2>
+            <p>Explore the software we use to prototype, build, and publish your site.</p>
+            <div class="actions">
+                <button class="btn btn-primary" id="all-tools" aria-haspopup="dialog">View All Tools <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+                <a class="btn btn-secondary" href="#pricing">Get Started</a>
             </div>
-            <div class="column-right">
-                <div class="tools-grid-container" aria-hidden="true">
-                    <!-- Column 1 - Slides Up -->
-                    <div class="tools-column slide-up">
-                        <div class="tools-track">
-                            <!-- Set 1 -->
-                            <div class="tool-square" style="background: #1E1E1E;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
-                                    alt="VS Code">
-                            </div>
-                            <div class="tool-square" style="background: #2C2C2C;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
-                                    alt="Figma">
-                            </div>
-                            <div class="tool-square" style="background: #000000;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
-                                    alt="Next.js">
-                            </div>
-                            <div class="tool-square" style="background: #61DAFB;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
-                                    alt="React">
-                            </div>
-                            <!-- Set 2 (duplicate for seamless loop) -->
-                            <div class="tool-square" style="background: #1E1E1E;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
-                                    alt="VS Code">
-                            </div>
-                            <div class="tool-square" style="background: #2C2C2C;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
-                                    alt="Figma">
-                            </div>
-                            <div class="tool-square" style="background: #000000;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
-                                    alt="Next.js">
-                            </div>
-                            <div class="tool-square" style="background: #61DAFB;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
-                                    alt="React">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 2 - Slides Down -->
-                    <div class="tools-column slide-down">
-                        <div class="tools-track">
-                            <!-- Set 1 -->
-                            <div class="tool-square" style="background: #4A154B;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg"
-                                    alt="Slack">
-                            </div>
-                            <div class="tool-square" style="background: #3178C6;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
-                                    alt="TypeScript">
-                            </div>
-                            <div class="tool-square" style="background: #339933;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
-                                    alt="Node.js">
-                            </div>
-                            <div class="tool-square" style="background: #FF9900;">
-                                <span class="aws-mark">AWS</span>
-                            </div>
-                            <!-- Set 2 (duplicate for seamless loop) -->
-                            <div class="tool-square" style="background: #4A154B;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg"
-                                    alt="Slack">
-                            </div>
-                            <div class="tool-square" style="background: #3178C6;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
-                                    alt="TypeScript">
-                            </div>
-                            <div class="tool-square" style="background: #339933;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
-                                    alt="Node.js">
-                            </div>
-                            <div class="tool-square" style="background: #FF9900;">
-                                <span class="aws-mark">AWS</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 3 - Slides Up -->
-                    <div class="tools-column slide-up">
-                        <div class="tools-track">
-                            <!-- Set 1 -->
-                            <div class="tool-square" style="background: #E34F26;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                                    alt="HTML5">
-                            </div>
-                            <div class="tool-square" style="background: #1572B6;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
-                                    alt="CSS3">
-                            </div>
-                            <div class="tool-square" style="background: #F7DF1E;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                                    alt="JavaScript">
-                            </div>
-                            <div class="tool-square" style="background: #000000;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-                                    alt="GitHub">
-                            </div>
-                            <!-- Set 2 (duplicate for seamless loop) -->
-                            <div class="tool-square" style="background: #E34F26;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                                    alt="HTML5">
-                            </div>
-                            <div class="tool-square" style="background: #1572B6;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
-                                    alt="CSS3">
-                            </div>
-                            <div class="tool-square" style="background: #F7DF1E;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                                    alt="JavaScript">
-                            </div>
-                            <div class="tool-square" style="background: #000000;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-                                    alt="GitHub">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 4 - Slides Down -->
-                    <div class="tools-column slide-down">
-                        <div class="tools-track">
-                            <!-- Set 1 -->
-                            <div class="tool-square" style="background: #000000;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
-                                    alt="Tailwind">
-                            </div>
-                            <div class="tool-square" style="background: #1A1A1A;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
-                                    alt="MongoDB">
-                            </div>
-                            <div class="tool-square" style="background: #1A1A1A;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
-                                    alt="Google">
-                            </div>
-                            <div class="tool-square" style="background: #FF4785;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/storybook/storybook-original.svg"
-                                    alt="Storybook">
-                            </div>
-                            <!-- Set 2 (duplicate for seamless loop) -->
-                            <div class="tool-square" style="background: #000000;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
-                                    alt="Tailwind">
-                            </div>
-                            <div class="tool-square" style="background: #1A1A1A;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
-                                    alt="MongoDB">
-                            </div>
-                            <div class="tool-square" style="background: #1A1A1A;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
-                                    alt="Google">
-                            </div>
-                            <div class="tool-square" style="background: #FF4785;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/storybook/storybook-original.svg"
-                                    alt="Storybook">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 5 - Slides Up -->
-                    <div class="tools-column slide-up">
-                        <div class="tools-track">
-                            <!-- Set 1 -->
-                            <div class="tool-square" style="background: #306998;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                                    alt="Python">
-                            </div>
-                            <div class="tool-square" style="background: #2496ED;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
-                                    alt="Docker">
-                            </div>
-                            <div class="tool-square" style="background: #F05032;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
-                                    alt="Git">
-                            </div>
-                            <div class="tool-square" style="background: #336791;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
-                                    alt="PostgreSQL">
-                            </div>
-                            <!-- Set 2 (duplicate for seamless loop) -->
-                            <div class="tool-square" style="background: #306998;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                                    alt="Python">
-                            </div>
-                            <div class="tool-square" style="background: #2496ED;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
-                                    alt="Docker">
-                            </div>
-                            <div class="tool-square" style="background: #F05032;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
-                                    alt="Git">
-                            </div>
-                            <div class="tool-square" style="background: #336791;">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
-                                    alt="PostgreSQL">
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        </div>
+        <div class="stack-panel">
+            <div class="stack-switch" role="group" aria-label="Tool categories">
+                <button type="button" aria-controls="stack-display">Interface</button>
+                <button type="button" aria-controls="stack-display">Frontend</button>
+                <button type="button" aria-controls="stack-display">Backend</button>
+                <button type="button" aria-controls="stack-display">Workflow</button>
             </div>
+            <div id="stack-display" aria-live="polite" aria-atomic="true"></div>
         </div>
     </section>
 
@@ -573,7 +378,38 @@
 
     <dialog id="tools" aria-labelledby="tools-heading">
         <h2 id="tools-heading">Our tech stack</h2>
-        <ul class="tool-list"></ul>
+        <h3>Interface</h3>
+        <ul class="tool-list" aria-label="Interface">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" width="22" height="22">Figma</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/storybook/storybook-original.svg" alt="" width="22" height="22">Storybook</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" width="22" height="22">HTML5</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" width="22" height="22">CSS3</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" width="22" height="22">Tailwind</li>
+        </ul>
+        <h3>Frontend</h3>
+        <ul class="tool-list" aria-label="Frontend">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" width="22" height="22">React</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="" width="22" height="22">TypeScript</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" width="22" height="22">JavaScript</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="" width="22" height="22">Next.js</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="" width="22" height="22">VS Code</li>
+        </ul>
+        <h3>Backend</h3>
+        <ul class="tool-list" aria-label="Backend">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" width="22" height="22">Node.js</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" width="22" height="22">Python</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="" width="22" height="22">MongoDB</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" width="22" height="22">PostgreSQL</li>
+            <li><img src="logos/aws.svg" alt="" width="22" height="22">AWS</li>
+        </ul>
+        <h3>Workflow</h3>
+        <ul class="tool-list" aria-label="Workflow">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" width="22" height="22">GitHub</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg" alt="" width="22" height="22">Slack</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" width="22" height="22">Git</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" width="22" height="22">Docker</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="" width="22" height="22">Google</li>
+        </ul>
         <form method="dialog"><button class="btn btn-secondary">Close</button></form>
     </dialog>
     <dialog id="plan" aria-labelledby="plan-heading">
@@ -585,7 +421,7 @@
             <button class="btn btn-secondary">Close</button>
         </form>
     </dialog>
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 
 </html>

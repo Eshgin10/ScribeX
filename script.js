@@ -59,22 +59,18 @@ questions.forEach((header, i) => {
 });
 
 const tools = document.getElementById('tools');
-const names = new Set();
-document.querySelectorAll('.tool-square').forEach(tile => {
-    const img = tile.querySelector('img');
-    const name = img ? img.alt : tile.textContent.trim();
-    if (img) {
-        const fallback = () => tile.textContent = name;
-        img.addEventListener('error', fallback, {once:true});
-        if (img.complete && !img.naturalWidth) fallback();
-    }
-    names.add(name);
-});
-for (const name of names) {
-    const li = document.createElement('li');
-    li.textContent = name;
-    tools.querySelector('ul').append(li);
+const categories = document.querySelectorAll('.stack-switch button');
+const lists = tools.querySelectorAll('.tool-list');
+const display = document.getElementById('stack-display');
+function showStack(index) {
+    categories.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+    const art = new Image();
+    art.alt = '';
+    art.src = 'form-' + (index + 1) + '.webp';
+    display.replaceChildren(art, lists[index].cloneNode(true));
 }
+categories.forEach((button, i) => button.addEventListener('click', () => showStack(i)));
+showStack(0);
 document.getElementById('all-tools').addEventListener('click', () => tools.showModal());
 
 const addOn = document.querySelector('.btn-add-on');
