@@ -169,8 +169,14 @@ h6 {
     justify-content: space-between;
 }
 
-.nav-logo {
-    font-size: 1.5rem;
+.nav-logo, .footer-logo {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    letter-spacing:-.045em;
+    text-decoration:none;
+    flex:none;
+    font-size: 1.6rem;
     font-weight: 700;
     font-family: var(--font-heading);
 }
@@ -181,6 +187,12 @@ h6 {
 
 .logo-highlight {
     color: var(--primary-accent);
+}
+
+@media(min-width:769px) and (max-width:860px) {
+    .nav-logo {font-size:1.35rem; gap:5px}
+    .nav-logo img {width:27px; height:27px}
+    .nav-container .nav-cta {padding-inline:15px}
 }
 
 .nav-menu {
