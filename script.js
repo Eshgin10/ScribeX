@@ -59,18 +59,26 @@ questions.forEach((header, i) => {
 });
 
 const tools = document.getElementById('tools');
-const categories = document.querySelectorAll('.stack-switch button');
-const lists = tools.querySelectorAll('.tool-list');
-const display = document.getElementById('stack-display');
-function showStack(index) {
-    categories.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
-    const art = new Image();
-    art.alt = '';
-    art.src = 'form-' + (index + 1) + '.webp';
-    display.replaceChildren(art, lists[index].cloneNode(true));
+// Reuse the accessible directory so each tool has a single source.
+const wave = document.querySelector('.icon-wave');
+const icons = new Map(Array.from(tools.querySelectorAll('li'), item =>
+    [item.textContent.trim(), item.querySelector('img')]));
+const columns = [
+    ['GitHub', 'MongoDB'], ['VS Code', 'AWS'], ['Git', 'Storybook'],
+    ['React', 'JavaScript', 'PostgreSQL'], ['Figma', 'Next.js'],
+    ['Slack', 'Tailwind', 'Node.js'], ['Python', 'HTML5'],
+    ['Docker', 'CSS3'], ['Google', 'TypeScript']
+];
+for (const names of columns) {
+    for (const name of names) {
+        const icon = icons.get(name);
+        if (!icon) continue;
+        const tile = document.createElement('span');
+        tile.title = name;
+        tile.append(icon.cloneNode());
+        wave.append(tile);
+    }
 }
-categories.forEach((button, i) => button.addEventListener('click', () => showStack(i)));
-showStack(0);
 document.getElementById('all-tools').addEventListener('click', () => tools.showModal());
 
 const addOn = document.querySelector('.btn-add-on');

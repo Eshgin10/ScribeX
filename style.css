@@ -1429,89 +1429,59 @@ dialog .btn {flex:none; padding:12px 20px; max-width:100%}
     .voices h2,.pricing-section h2 {margin-bottom:26px}
 }
 
-/* Interactive tech stack */
-.toolbox {
-    display:grid;
-    grid-template-columns: 41% 55%;
-    gap:4%;
-    align-items:center;
-    padding-block:clamp(52px,7vw,98px);
-}
-.toolbox h2 {margin-bottom:20px; text-wrap:balance}
-.toolbox p {max-width:380px; color:#bbb}
-.toolbox .actions .btn {
-    display:inline-flex; align-items:center; justify-content:center;
-    gap:12px; padding:15px 22px; white-space:nowrap; flex:none;
-}
-.stack-panel {
-    border:1px solid #303030; border-radius:32px;
-    background:radial-gradient(ellipse at 50% 62%, #412318, transparent 60%), #161616;
-    overflow:hidden; padding:24px 12px 12px;
-}
-.stack-switch {
-    display:flex; background:#0c0c0c; padding:5px; width:max-content;
-    border-radius:28px; margin:auto; max-width:100%;
-}
-.stack-switch button {
-    border:none; background:none; cursor:pointer; padding:10px clamp(8px,1.2vw,18px);
-    color:#ccc; font:500 14px var(--font-body); border-radius:24px;
-}
-.stack-switch button:hover {color:white}
-.stack-switch button[aria-pressed=true] {background:var(--primary-accent); color:#111}
-#stack-display {
-    display:grid; place-items:center; position:relative; height:clamp(310px,32vw,392px);
-    background:radial-gradient(#ffffff20 .9px, transparent 1px) center / 20px 20px;
-}
-#stack-display::before {
-    content:""; position:absolute; inset:12% 15% 11%;
-    border:1px dashed #ff986957; border-radius:50%;
-}
-#stack-display > img {width:44%; height:53%; object-fit:contain; filter:drop-shadow(0 10px 12px #0006)}
+/* Tool directory and icon wave */
 .tool-list {list-style:none}
 .tool-list li {display:flex; align-items:center; gap:9px; font-size:14px; color:#eee}
 .tool-list img {object-fit:contain; flex:none}
-.tool-list img:is([src*="/github/"],[src*="/nextjs/"]) {filter:brightness(0) invert(1)}
-.tool-list img[src*="/aws.svg"] {filter:brightness(0) invert(1)}
-#stack-display ul {position:absolute; inset:0}
-#stack-display li {
-    position:absolute; transform:translate(-50%,-50%); top:13%; left:50%;
-    padding:10px 15px; border:1px solid #ffffff36; border-radius:30px;
-    background:#191919; box-shadow:0 6px 12px #0003;
-}
-#stack-display li:nth-child(2) {top:41%; left:83%}
-#stack-display li:nth-child(3) {top:80%; left:74%}
-#stack-display li:nth-child(4) {top:80%; left:26%}
-#stack-display li:nth-child(5) {top:41%; left:17%}
+:is(.tool-list,.icon-wave) img[src*="/github/"] {filter:brightness(0) invert(1)}
+:is(.tool-list,.icon-wave) img[src*="/nextjs/"] {filter:invert(1)}
+:is(.tool-list,.icon-wave) img[src*="/aws.svg"] {filter:brightness(0) invert(1)}
 #tools {width:min(94vw,630px)}
 #tools h3 {font-size:17px; color:var(--primary-accent); margin:22px 0 10px; font-weight:500}
 #tools ul {display:flex; gap:8px; flex-wrap:wrap}
 #tools li {padding:8px 12px; background:#232323; border-radius:24px; font-size:13px}
 #tools img {width:18px; height:18px}
-@media(prefers-reduced-motion:no-preference) {
-    #stack-display > img {animation:appear .38s ease-out,drift 9s .38s infinite alternate ease-in-out}
-    #stack-display ul {animation:appear .35s ease-out}
+
+.toolbox {text-align:center; padding-block:clamp(54px,7vw,98px) 8px}
+.toolbox h2 {margin-bottom:18px}
+.toolbox p {max-width:460px; margin:auto; color:#bbb; text-wrap:balance}
+.toolbox .actions {justify-content:center; margin:26px auto 0}
+.toolbox .actions .btn {
+    display:inline-flex; align-items:center; justify-content:center;
+    gap:12px; padding:14px 22px; white-space:nowrap; flex:none;
 }
-@media(max-width:980px) {
-    .toolbox {grid-template-columns:100%; gap:32px}
-    .stack-panel {width:100%; max-width:640px; justify-self:center}
-    .toolbox .column-left {text-align:center}
-    .toolbox p {margin:auto}
-    .toolbox .actions {justify-content:center; margin-top:22px}
+.icon-wave {
+    display:grid; grid-template-rows:repeat(3,auto); grid-auto-flow:column;
+    grid-auto-columns:1fr; gap:clamp(6px,1vw,14px);
+    max-width:1030px; margin:38px auto 0; padding:6px 0 5%;
+    mask-image:linear-gradient(black 22%, #000a 52%, transparent 90%);
 }
-@media(max-width:520px), (min-width:981px) and (max-width:1100px) {
-    .stack-panel {padding:16px 6px 6px; border-radius:24px}
-    .stack-switch button {font-size:12px; padding:10px 8px}
-    #stack-display li {font-size:12px; padding:8px; gap:5px}
-    #stack-display li img {width:17px; height:17px}
+.icon-wave span {
+    display:grid; place-items:center; aspect-ratio:1;
+    border-radius:21%; border:1px solid #ffffff1a;
+    background:linear-gradient(145deg,#151515,#202020);
+    box-shadow:inset 0 1px #ffffff08;
+    transform:translateY(var(--shift,0%));
+}
+.icon-wave img {width:50%; height:50%; object-fit:contain}
+@media(min-width:701px) {
+    .icon-wave span:is(:nth-child(3),:nth-child(5),:nth-child(7),:nth-child(10),:nth-child(12),:nth-child(15),:nth-child(17),:nth-child(19)) {grid-row:1}
+    .icon-wave span:is(:nth-child(-n+2),:nth-child(n+19)) {--shift:48%}
+    .icon-wave span:is(:nth-child(3),:nth-child(4),:nth-child(17),:nth-child(18)) {--shift:104%}
+    .icon-wave span:is(:nth-child(5),:nth-child(6),:nth-child(15),:nth-child(16)) {--shift:69%}
+    .icon-wave span:is(:nth-child(n+7):nth-child(-n+9),:nth-child(n+12):nth-child(-n+14)) {--shift:36%}
+}
+@media(max-width:700px) {
+    .icon-wave {grid-template-rows:repeat(4,auto); max-width:480px; padding-bottom:12%; margin-top:26px}
+    .icon-wave span:is(:nth-child(-n+4),:nth-child(n+17)) {--shift:70%}
+    .icon-wave span:is(:nth-child(n+5):nth-child(-n+8),:nth-child(n+13):nth-child(-n+16)) {--shift:36%}
     .toolbox .actions .btn {padding:13px 15px; gap:6px; font-size:14px}
 }
-@media(max-width:395px) {
-    .stack-switch {display:grid; grid-template-columns:1fr 1fr; width:94%; border-radius:20px}
-    #stack-display li:nth-child(2) {left:80%}
-    #stack-display li:nth-child(5) {left:20%}
-    #stack-display > img {height:37%; width:35%}
-    #stack-display li {font-size:11px; padding:7px}
-    #stack-display {height:268px}
+@media(prefers-reduced-motion:no-preference) {
+    .icon-wave span {animation:icon-float 5s ease-in-out infinite alternate}
+    .icon-wave span:nth-child(3n) {animation-delay:-3s}
+    .icon-wave span:nth-child(3n+1) {animation-delay:-1.5s}
+    @keyframes icon-float {to {transform:translateY(calc(var(--shift,0%) - 5px))}}
 }
 
 /* Studio team */
