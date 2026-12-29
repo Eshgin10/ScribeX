@@ -131,21 +131,3 @@ const strip = document.querySelector('.logos-track');
 const repeat = strip.cloneNode(true);
 repeat.setAttribute('aria-hidden', 'true');
 strip.after(repeat);
-
-const quotes = document.querySelector('.quotes');
-const controls = document.querySelector('.quote-controls');
-const portraits = controls.querySelectorAll('.portrait');
-let currentQuote = 0;
-function selectQuote(index) {
-    currentQuote = (index + portraits.length) % portraits.length;
-    portraits.forEach((portrait, i) => {
-        portrait.setAttribute('aria-pressed', i === currentQuote);
-        quotes.children[i].setAttribute('aria-hidden', i !== currentQuote);
-    });
-}
-portraits.forEach((portrait, i) => portrait.addEventListener('click', () => selectQuote(i)));
-controls.firstElementChild.addEventListener('click', () => selectQuote(currentQuote - 1));
-controls.lastElementChild.addEventListener('click', () => selectQuote(currentQuote + 1));
-quotes.classList.add('enhanced');
-selectQuote(0);
-controls.hidden = false;

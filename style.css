@@ -1374,34 +1374,40 @@ dialog .btn {flex:none; padding:12px 20px; max-width:100%}
     font:500 clamp(42px,5vw,66px)/1 var(--font-heading);
     color:white; letter-spacing:-.045em; margin:16px 0 40px;
 }
-.quote-panel {
-    border:1px solid #303030; border-radius:32px; padding:clamp(26px,5vw,64px) 20px;
-    background:radial-gradient(ellipse at 50% 120%, #402319, transparent 56%),#161616;
-    text-align:center;
+.voices {text-align:center}
+.voices .kicker {padding:6px 15px; border:1px solid #383838; border-radius:30px; font-size:13px}
+.voices h2 {margin:20px auto 16px; line-height:1.04}
+.voices > p {max-width:480px; margin:auto; text-wrap:balance; color:#bbb}
+.reviews {
+    --gap:18px;
+    columns:3;
+    column-gap:var(--gap);
+    margin-top:clamp(34px,4vw,60px);
+    text-align:left;
 }
-.quotes {display:grid; max-width:860px; margin:auto}
-.quotes figure {padding:8px 0}
-.quotes.enhanced figure {grid-area:1/1; align-self:center}
-.quotes figure[aria-hidden="true"] {visibility:hidden}
-.quotes blockquote {font:500 clamp(22px,3vw,38px)/1.22 var(--font-heading); letter-spacing:-.028em; color:white; text-wrap:balance}
-.quotes blockquote::first-letter {color:var(--primary-accent)}
-.quotes figcaption {color:white; font-weight:500; margin-top:28px}
-.quotes figcaption span {display:block; color:#bbb; font-size:14px; font-weight:400}
-.quote-controls:not([hidden]) {display:flex; justify-content:center; align-items:center; gap:10px; margin-top:24px}
-.quote-controls button {
-    border-radius:50%; cursor:pointer; padding:0; color:white;
-    background:#222; border:1px solid #555; width:44px; height:44px; display:grid; place-items:center;
+.reviews figure {
+    break-inside:avoid;
+    margin-bottom:var(--gap);
+    padding:clamp(22px,2.2vw,32px);
+    border:1px solid #34312f;
+    border-radius:14px;
+    background:radial-gradient(ellipse at 108% 115%,#ff70432b,transparent 54%),#131313;
 }
-.quote-controls button:first-child {margin-right:20px}
-.quote-controls button:first-child svg {transform:rotate(180deg)}
-.quote-controls button:last-child {margin-left:20px}
-.quote-controls .portrait {border:2px solid transparent; overflow:hidden; padding:2px; background:none}
-.portrait img {width:100%; height:100%; object-fit:cover; border-radius:50%; opacity:.65; filter:grayscale(1)}
-.quote-controls button:hover,.quote-controls button[aria-pressed=true] {border-color:var(--primary-accent)}
-.portrait:is(:hover,[aria-pressed=true]) img {opacity:1; filter:none}
-@media(prefers-reduced-motion:no-preference) {
-    .quotes.enhanced figure[aria-hidden=false] {animation:appear .32s ease-out}
-    @keyframes appear {from {opacity:0; transform:translateY(6px)}}
+.reviews .client {display:flex; align-items:center; gap:10px; color:white; font:500 20px var(--font-heading); letter-spacing:-.02em}
+.client svg {width:26px; height:26px; color:var(--primary-accent)}
+.reviews figure:nth-child(2) svg,.reviews figure:nth-child(5) svg {color:#ffd2b8}
+.reviews figure:nth-child(3) svg,.reviews figure:nth-child(6) svg {color:#ff995f}
+.reviews blockquote {margin:36px 0 24px; color:#d5d5d5; font-size:16px; line-height:1.6}
+.reviews figure:nth-child(3) blockquote {margin-top:24px}
+.reviews figure:nth-child(4) blockquote {margin-block:42px 32px}
+.reviews figcaption {display:flex; align-items:center; gap:12px; font-size:15px; font-weight:500; color:white}
+.reviews img {object-fit:cover; border-radius:50%}
+.reviews small {display:block; font-size:13px; font-weight:400; color:#aaa}
+@media(max-width:960px) {.reviews {columns:2}}
+@media(max-width:620px) {
+    .reviews {columns:1; --gap:14px}
+    .reviews figure:nth-child(n) blockquote {margin:24px 0 20px}
+    .voices h2 {font-size:clamp(34px,8vw,42px)}
 }
 
 .pricing-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
@@ -1432,13 +1438,7 @@ dialog .btn {flex:none; padding:12px 20px; max-width:100%}
     .pricing-section .add-on-card {flex-direction:column; text-align:center}
 }
 @media(max-width:580px) {
-    .quote-controls:not([hidden]) {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; max-width:285px; margin-inline:auto}
-    .quote-controls button:first-child {grid-area:2/3; justify-self:end}
-    .quote-controls button:last-child {grid-area:2/4}
-    .quote-controls button:not(.portrait) {margin:12px 4px 0}
-    .quote-controls .portrait {min-width:0; width:100%; height:auto; aspect-ratio:1}
-    .quote-panel {padding-inline:14px}
-    .voices h2,.pricing-section h2 {margin-bottom:26px}
+    .pricing-section h2 {margin-bottom:26px}
 }
 
 /* Tool directory and icon wave */
