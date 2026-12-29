@@ -1,136 +1,123 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Navbar Functionality
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('navMenu');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const navbar = document.querySelector('.navbar');
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+const navbar = document.querySelector('.navbar');
+const mobile = matchMedia('(max-width: 768px)');
 
-    // Hamburger menu toggle
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        document.body.classList.toggle('no-scroll');
-    });
+function setMenu(open) {
+    hamburger.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    navMenu.classList.toggle('active', open);
+    navMenu.inert = mobile.matches && !open;
+    document.body.classList.toggle('no-scroll', open);
+    if (open) navMenu.querySelector('a').focus({preventScroll: true});
+}
 
-    // Close menu when clicking on a link
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-            document.body.classList.remove('no-scroll');
-        });
-    });
-
-    // Navbar scroll effect
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+hamburger.addEventListener('click', () => setMenu(!navMenu.classList.contains('active')));
+navbar.addEventListener('click', event => {
+    if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+    if (!navMenu.classList.contains('active')) return;
+    if (event.key === 'Escape') {
+        setMenu(false);
+        hamburger.focus();
+    } else if (event.key === 'Tab') {
+        const first = navMenu.querySelector('a');
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            hamburger.focus();
+        } else if (!event.shiftKey && document.activeElement === hamburger) {
+            event.preventDefault();
+            first.focus();
         }
-    });
-
-    // Smooth scrolling for navigation links
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const targetId = link.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-
-            if (targetSection) {
-                const offsetTop = targetSection.offsetTop - 80; // Account for fixed navbar
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // Scroll Animations
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target); // Only animate once
-            }
-        });
-    }, observerOptions);
-
-    const animatedElements = document.querySelectorAll('.fade-in-up');
-    animatedElements.forEach(el => observer.observe(el));
-
-    // Accordion Functionality
-    const accordionHeaders = document.querySelectorAll('.accordion-header');
-
-    accordionHeaders.forEach(header => {
-        header.addEventListener('click', () => {
-            const item = header.parentElement;
-            const isOpen = item.classList.contains('open');
-
-            // Close all other items
-            document.querySelectorAll('.accordion-item').forEach(otherItem => {
-                if (otherItem !== item) {
-                    otherItem.classList.remove('open');
-                    const icon = otherItem.querySelector('.icon');
-                    if (icon) icon.textContent = '+';
-                }
-            });
-
-            // Toggle current item
-            item.classList.toggle('open');
-
-            // Update icon
-            const icon = header.querySelector('.icon');
-            if (item.classList.contains('open')) {
-                icon.textContent = '-'; // Or rotate logic in CSS
-            } else {
-                icon.textContent = '+';
-            }
-        });
-    });
-    // Pricing Add-on Logic
-    const addOnBtn = document.querySelector('.btn-add-on');
-    const priceEssential = document.getElementById('price-essential');
-    const priceGrowth = document.getElementById('price-growth');
-
-    let addOnActive = false;
-    const basePrices = {
-        essential: 2500,
-        growth: 4000
-    };
-    const addOnPrice = 800;
-
-    if (addOnBtn) {
-        addOnBtn.addEventListener('click', () => {
-            addOnActive = !addOnActive;
-
-            // Toggle button state
-            addOnBtn.classList.toggle('selected');
-
-            // Update prices
-            const newEssential = basePrices.essential + (addOnActive ? addOnPrice : 0);
-            const newGrowth = basePrices.growth + (addOnActive ? addOnPrice : 0);
-
-            if (priceEssential) priceEssential.textContent = newEssential.toLocaleString();
-            if (priceGrowth) priceGrowth.textContent = newGrowth.toLocaleString();
-
-            // Simple animation effect on price change
-            [priceEssential, priceGrowth].forEach(el => {
-                if (el) {
-                    el.style.transition = 'opacity 0.2s ease';
-                    el.style.opacity = '0';
-                    setTimeout(() => {
-                        el.style.opacity = '1';
-                    }, 50);
-                }
-            });
-        });
     }
 });
+mobile.addEventListener('change', () => setMenu(false));
+window.addEventListener('pageshow', () => setMenu(false));
+setMenu(false);
+function updateHeader() {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
+
+const questions = document.querySelectorAll('.accordion-header');
+function expand(header, open) {
+    header.parentElement.classList.toggle('open', open);
+    header.setAttribute('aria-expanded', String(open));
+    header.nextElementSibling.hidden = !open;
+}
+questions.forEach((header, i) => {
+    const panel = header.nextElementSibling;
+    panel.id = 'answer-' + i;
+    header.setAttribute('aria-controls', panel.id);
+    expand(header, header.parentElement.classList.contains('open'));
+    header.addEventListener('click', () => {
+        const opening = panel.hidden;
+        questions.forEach(button => expand(button, opening && button === header));
+    });
+});
+
+const tools = document.getElementById('tools');
+const names = new Set();
+document.querySelectorAll('.tool-square').forEach(tile => {
+    const img = tile.querySelector('img');
+    const name = img ? img.alt : tile.textContent.trim();
+    if (img) {
+        const fallback = () => tile.textContent = name;
+        img.addEventListener('error', fallback, {once:true});
+        if (img.complete && !img.naturalWidth) fallback();
+    }
+    names.add(name);
+});
+for (const name of names) {
+    const li = document.createElement('li');
+    li.textContent = name;
+    tools.querySelector('ul').append(li);
+}
+document.getElementById('all-tools').addEventListener('click', () => tools.showModal());
+
+const addOn = document.querySelector('.btn-add-on');
+const prices = document.querySelectorAll('.price span');
+const plan = document.getElementById('plan');
+const amount = text => Number(text.replace(/[^0-9]/g, ''));
+const extra = amount(document.querySelector('.add-on-price').textContent);
+const base = Array.from(prices, el => amount(el.textContent));
+addOn.addEventListener('click', () => {
+    const selected = addOn.classList.toggle('selected');
+    addOn.setAttribute('aria-pressed', String(selected));
+    prices.forEach((el, i) => {
+        el.textContent = (base[i] + (selected ? extra : 0)).toLocaleString('en-US');
+    });
+});
+document.querySelectorAll('.pricing-card').forEach(card => {
+    const name = card.querySelector('h3').textContent;
+    const button = card.querySelector('button');
+    button.setAttribute('aria-label', 'Plan details for ' + name);
+    button.addEventListener('click', () => {
+        const price = card.querySelector('.price');
+        document.getElementById('plan-heading').textContent = name;
+        document.getElementById('plan-total').textContent = price.querySelector('span')
+            ? price.textContent + ' per month' + (addOn.classList.contains('selected') ? ' including Framer Development.' : '.')
+            : 'Custom pricing. Request a quote for your project.';
+        plan.showModal();
+    });
+});
+
+// Keep text visible on initial load and when animation APIs are unavailable.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('pending');
+                observer.unobserve(entry.target);
+            }
+        }
+    });
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) {
+            el.classList.add('pending');
+            observer.observe(el);
+        }
+    });
+}
