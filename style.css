@@ -531,7 +531,6 @@ h6 {
 }
 
 .accordion-header .icon {
-    font-size: 1.5rem;
     transition: transform 0.3s ease;
 }
 
@@ -1512,7 +1511,6 @@ dialog .btn {flex:none; padding:12px 20px; max-width:100%}
 .team-role h3 {margin-top:24px; font-size:clamp(21px,2.1vw,30px); font-weight:500; letter-spacing:-.03em}
 .team-role a {display:flex; align-items:center; justify-content:space-between; color:white; text-decoration:none}
 .team-role svg {transform:rotate(-45deg); color:var(--primary-accent); flex:none; margin-right:5px}
-.team-role a:hover {color:var(--primary-accent)}
 .team-role p {margin-top:12px; color:#bbb; font-size:15px}
 @media(min-width:769px) and (max-width:980px) {
     .nav-menu {gap:12px}
